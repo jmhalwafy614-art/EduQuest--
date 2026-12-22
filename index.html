@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>EduQuest - أسئلة العلوم</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -539,4 +539,11 @@ function showResult() {
   const winnerNameEl = document.getElementById('winnerName');
   if (winners.length === 1) {
     winnerNameEl.textContent = `الفائز: المجموعة ${winners[0].name}`;
-    winner
+    winnerNameEl.className = `winner-name ${winners[0].color}`;
+    document.getElementById('winnerDetail').textContent =
+      `حصلت على ${winners[0].score} نقطة من أصل ${winners[0].answered} سؤال`;
+  } else {
+    winnerNameEl.textContent = `تعادل: ${winners.map(w => 'المجموعة ' + w.name).join(' و ')}`;
+    winnerNameEl.className = `winner-name ${winners[0].color}`;
+    document.getElementById('winnerDetail').textContent =
+      `كل مجموعة حصلت على ${topScore} نقطة
