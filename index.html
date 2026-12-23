@@ -1,376 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EduQuest - أسئلة العلوم</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduQuest - علوم ثالث متوسط</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#070b14;color:#e2e8f0;padding:16px;direction:rtl;min-height:100vh}
-.c{max-width:1200px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0f172a;border:1px solid #38bdf844;border-radius:14px;margin-bottom:14px;flex-wrap:wrap;gap:8px}
-.brand{font-size:20px;font-weight:bold;color:#fff}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{padding:5px 10px;border-radius:8px;font-size:12px;font-weight:bold;background:#ffffff10;border:1px solid #ffffff22}
-.p1{color:#c084fc}.p2{color:#60a5fa}.p3{color:#fbbf24}.p4{color:#22d3ee}
-.panel{background:#0f172a;border:1px solid #38bdf844;border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.turn{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:15px}
-.dot{width:10px;height:10px;border-radius:50%;background:#38bdf8}
-.mini{display:flex;align-items:center;gap:12px;font-size:13px;color:#94a3b8;flex-wrap:wrap}
-.mini b{color:#38bdf8;font-size:16px}
-.btn{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-bottom:22px}
-.env{background:#111c30;border:1px solid #38bdf84d;border-radius:10px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;user-select:none}
-.env:hover:not(.locked){transform:translateY(-3px);border-color:#38bdf8}
-.env .num{font-size:18px;font-weight:bold;color:#cbd5e1}
-.env.ok{border-color:#22c55e;background:#0d2b1b}.env.ok .num{color:#4ade80}
-.env.no{border-color:#ef4444;background:#2f0f14}.env.no .num{color:#f87171}
-.env.locked{pointer-events:none}
-h2{font-size:17px;margin-bottom:10px;padding-right:8px;border-right:4px solid #38bdf8}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.gcard{background:#0f172a;border:1px solid #ffffff14;border-radius:12px;padding:14px;text-align:center;font-weight:bold;position:relative;border-top:4px solid #ccc}
-.gcard.red{border-top-color:#ef4444}.gcard.green{border-top-color:#22c55e}.gcard.yellow{border-top-color:#eab308}.gcard.blue{border-top-color:#3b82f6}
-.gcard.active{transform:translateY(-4px);box-shadow:0 0 20px #38bdf840}
-.gcard.active::after{content:"الدور الآن";position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#38bdf8;color:#070b14;font-size:10px;padding:2px 9px;border-radius:10px;font-weight:bold}
-.gcard .gn{font-size:14px;margin-bottom:6px}
-.gcard .gs{font-size:22px;color:#38bdf8}
-.gcard .gd{font-size:11px;color:#94a3b8;margin-top:5px}
-.overlay{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
-.overlay.show{display:flex}
-.modal{background:#0f172a;border:1px solid #38bdf866;border-radius:16px;width:100%;max-width:760px;padding:18px;max-height:92vh;overflow-y:auto}
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #ffffff14}
-.mtitle{font-size:15px;font-weight:bold;color:#38bdf8}
-.close{background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer}
-.twrap{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.tbar{flex:1;height:10px;background:#1e293b;border-radius:8px;overflow:hidden}
-.tfill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);transition:width .1s linear}
-.ttext{font-weight:bold;font-size:16px;min-width:45px;text-align:center;color:#22c55e}
-.qrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.qtext{flex:1 1 240px;font-size:16px;font-weight:bold;color:#f1f5f9;background:#1e293b;border-right:5px solid #38bdf8;padding:12px 14px;border-radius:10px;line-height:1.7}
-.opts{flex:1 1 280px;display:grid;gap:8px}
-.opt{padding:11px 14px;border-radius:10px;border:1px solid #ffffff1f;background:#1e293b;color:#e2e8f0;cursor:pointer;font-size:14px;text-align:right}
-.opt:hover:not(.disabled){border-color:#38bdf8;background:#26354d}
-.opt.correct{background:#22c55e33;border-color:#22c55e;color:#86efac;font-weight:bold}
-.opt.wrong{background:#ef444433;border-color:#ef4444;color:#fca5a5;font-weight:bold}
-.opt.disabled{pointer-events:none}
-.fb{margin-top:14px;padding:10px;border-radius:10px;font-weight:bold;text-align:center;display:none;font-size:14px}
-.fb.show{display:block}
-.fb.ok{background:#22c55e2e;color:#86efac;border:1px solid #22c55e}
-.fb.no{background:#ef44442e;color:#fca5a5;border:1px solid #ef4444}
-.rbox{background:#0f172a;border:1px solid #38bdf866;border-radius:20px;padding:24px;text-align:center;max-width:480px;width:100%}
-.ricon{font-size:44px;margin-bottom:6px}
-.rbox h2{font-size:20px;margin-bottom:12px;color:#fff;border:none;padding:0}
-.wname{font-size:18px;font-weight:bold;padding:10px 16px;border-radius:12px;margin:14px 0}
-.wname.red{background:#ef4444;color:#fff}.wname.green{background:#22c55e;color:#070b14}.wname.yellow{background:#eab308;color:#070b14}.wname.blue{background:#3b82f6;color:#fff}
-.detail{font-size:14px;color:#94a3b8;margin-bottom:12px}
-.rank{margin:14px 0;text-align:right}
-.rank .row{display:flex;justify-content:space-between;padding:7px 11px;border-radius:8px;margin-bottom:5px;background:#1e293b;font-weight:bold;font-size:14px}
-.rank .row.red{border-right:4px solid #ef4444}.rank .row.green{border-right:4px solid #22c55e}.rank .row.yellow{border-right:4px solid #eab308}.rank .row.blue{border-right:4px solid #3b82f6}
-.again{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none;padding:11px 24px;border-radius:10px;font-weight:bold;cursor:pointer}
-@media(max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}.env .num{font-size:15px}}
+body{background:radial-gradient(ellipse at top,#13284d 0,#070b14 60%) fixed #070b14;color:#e8eefc;font-family:"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:14px}
+.wrap{max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:#0f1729cc;border:1px solid #223154;border-radius:16px;padding:12px 16px}
+header,.turn{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.4rem;direction:ltr}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:#17233f;border:1px solid #2b3f6c;border-radius:99px;padding:5px 12px;font-size:.82rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:#2563eb;border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.score{display:flex;gap:14px;align-items:center}.sec{border-right:5px solid #38bdf8;padding-right:10px;font-size:1.2rem}
+.ok{color:#4ade80}.no{color:#f87171}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.env{aspect-ratio:1;border-radius:12px;border:1px solid #2f4a80;background:linear-gradient(160deg,#1b2b4f,#111b33);font-size:1.15rem;font-weight:800;transition:transform .15s}
+.env:enabled:hover{transform:translateY(-3px);border-color:#60a5fa}
+.env:disabled{cursor:default}
+.env.right{background:#15803d;border-color:#4ade80}
+.env.wrong{background:#b91c1c;border-color:#f87171}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.team{border:2px solid var(--c);border-radius:16px;padding:12px;text-align:center;background:#0f1729;opacity:.7}
+.team.on{opacity:1;box-shadow:0 0 22px var(--c)}
+.team b{display:block;font-size:1.8rem;color:var(--c)}
+.team small{display:block;color:#a9b7d6;min-height:1.3em}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
+.modal.show{display:flex}
+.box{width:100%;max-width:820px;max-height:95vh;overflow:auto;background:#0f1729;border:1px solid #2b3f6c;border-radius:20px;padding:20px}
+.qgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:14px}
+#timer{width:76px;height:76px;border-radius:50%;border:5px solid #3b82f6;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;margin-bottom:14px}
+#timer.low{border-color:#ef4444;color:#f87171}
+#qtext{font-size:1.25rem;line-height:1.8}
+#opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:right;background:#17233f;border:2px solid #2b3f6c;border-radius:12px;padding:12px 14px;line-height:1.6}
+.opt:enabled:hover{border-color:#60a5fa}
+.opt:disabled{cursor:default}
+.opt.right{background:#15803d;border-color:#4ade80}
+.opt.wrong{background:#b91c1c;border-color:#f87171}
+#msg{margin:14px 0;font-weight:700;min-height:1.6em}
+#rank{list-style-position:inside;margin:14px 0;line-height:2.2}
+@media(max-width:700px){#grid{grid-template-columns:repeat(6,1fr)}.teams{grid-template-columns:repeat(2,1fr)}.qgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="c">
-  <div class="top">
-    <div class="brand">🚀 EduQuest</div>
-    <div class="pills">
-      <div class="pill p1">المستكشف الأول</div>
-      <div class="pill p2">2.2k XP</div>
-      <div class="pill p3">610 ريال</div>
-      <div class="pill p4" id="totalPill">60 سؤال</div>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="turn"><div class="dot" id="turnDot"></div><div id="turnText">جاري التحميل...</div></div>
-    <div class="mini">
-      <span>صحيح: <b id="correctCount">0</b></span>
-      <span>خطأ: <b id="wrongCount">0</b></span>
-      <button class="btn" onclick="resetAll()">إعادة</button>
-    </div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <h2>المجموعات</h2>
-  <div class="groups" id="groupsBottom"></div>
+<div class="wrap">
+<header class="card"><h1>EduQuest 🚀</h1><div class="badges">
+<span class="badge">🧭 المستكشف الأول</span><span class="badge">⭐ 2.2k XP</span><span class="badge">💰 610 ريال</span><span class="badge">📚 60 سؤالاً</span></div></header>
+<div class="card turn"><div><span id="turn"></span> · <span id="left"></span></div>
+<div class="score"><span class="ok">صحيح: <b id="okc">0</b></span><span class="no">خطأ: <b id="noc">0</b></span><button class="btn" id="reset">إعادة</button></div></div>
+<div id="grid" class="card"></div>
+<h2 class="sec">المجموعات</h2>
+<div class="teams" id="teams"></div>
 </div>
-
-<div class="overlay" id="modalOverlay">
-  <div class="modal">
-    <div class="mhead"><div class="mtitle" id="modalTitle"></div><button class="close" onclick="closeModal()">×</button></div>
-    <div class="twrap"><div class="tbar"><div class="tfill" id="timerFill"></div></div><div class="ttext" id="timerText">30</div></div>
-    <div class="qrow"><div class="qtext" id="modalQuestion"></div><div class="opts" id="modalOptions"></div></div>
-    <div class="fb" id="modalFeedback"></div>
-  </div>
-</div>
-
-<div class="overlay" id="resultOverlay">
-  <div class="rbox">
-    <div class="ricon">🏆</div>
-    <h2>انتهت اللعبة!</h2>
-    <div class="wname" id="winnerName"></div>
-    <div class="detail" id="winnerDetail"></div>
-    <div class="rank" id="rankingList"></div>
-    <button class="again" onclick="resetAll()">العب من جديد</button>
-  </div>
-</div>
-
+<div class="modal" id="qm"><div class="box">
+<strong id="qhead"></strong>
+<div class="qgrid"><div><div id="timer"></div><p id="qtext"></p></div><div id="opts"></div></div>
+<p id="msg"></p><button class="btn" id="next" hidden>متابعة</button>
+</div></div>
+<div class="modal" id="wm"><div class="box" style="max-width:420px;text-align:center">
+<h2 id="winner"></h2><ol id="rank"></ol><button class="btn" id="again">لعبة جديدة</button>
+</div></div>
+<noscript>يحتاج الموقع إلى تفعيل JavaScript</noscript>
 <script>
-// الأسئلة بدون تكرار لكل سؤال — كل سطر سؤال
-const questions = [
-  { q: "لماذا لا تكفي الحواس وحدها في وصف الملاحظات؟", options: ["وصف بلا قيمة رقمية","الحواس أدق","تحويل بلا أداة","تدرك كل شيء"], correct: 0 },
-  { q: "لماذا تستخدم أدوات القياس؟", options: ["قيم رقمية دقيقة","لتسريع التجربة","الحواس أدق","تحديد التركيب"], correct: 0 },
-  { q: "أداة لفهم العالم من حولنا هي:", options: ["التقنية","الاستقصاء","العلم","البحث الوصفي"], correct: 2 },
-  { q: "مرض تسببه بكتيريا الماء الملوث:", options: ["قولون","كوليرا","تسمم","عدوى"], correct: 1 },
-  { q: "نتيجة ماء الكوليرا:", options: ["إسهال وجفاف","طفح جلدي","حرارة بسيطة","ضعف نظر"], correct: 0 },
-  { q: "كيف نتأكد أن الصابون يقتل البكتيريا؟", options: ["السعر","سؤال البائع","قراءة التعليمات","تجربة واحدة"], correct: 2 },
-  { q: "النظرية العلمية هي:", options: ["توقع أولي","قاعدة نمط","تجربة واحدة","تفسير مدعوم بالحقائق"], correct: 3 },
-  { q: "القانون العلمي هو:", options: ["تفسير البيانات","قاعدة تصف نمطاً","أداة قياس","مرحلة أولى"], correct: 1 },
-  { q: "قواعد تصف نمطًا في الطبيعة:", options: ["النظرية","القانون العلمي","الفرضية","الطرائق"], correct: 1 },
-  { q: "الحاسوب في البحث مثال على:", options: ["التقنية","النظرية","القانون","العينة الضابطة"], correct: 0 },
-  { q: "التقنية هي:", options: ["تفسير البيانات","قاعدة نمط","تطبيق العلم لمنتجات","جمع المعلومات"], correct: 2 },
-  { q: "تطبيق العلم لمنتجات يستخدمها الناس:", options: ["التجريبي","الاستقصاء","المعرفة","التقنية"], correct: 3 },
-  { q: "من مهارات العلم في تتبع الأمراض:", options: ["التخمين","الحفظ","الملاحظة والقياس والمقارنة","البيع"], correct: 2 },
-  { q: "لإيجاد التشابه والاختلاف:", options: ["الفرضية","المقارنة","التصنيف","إعادة التجربة"], correct: 1 },
-  { q: "لضمان بيانات مفيدة:", options: ["ملاحظات بلا قياس","أدوات أغلى","تجربة واحدة","قياسات صحيحة وملاحظات دقيقة"], correct: 3 },
-  { q: "لماذا القياسات بدقة؟", options: ["غير الدقيقة غير مفيدة","تلغي التكرار","خمس مرات","تمنع الأدوات"], correct: 0 },
-  { q: "إيجاد التشابه والاختلاف:", options: ["الملاحظة","المقارنة","التصنيف","القياس"], correct: 1 },
-  { q: "لماذا ينقل العلماء نتائجهم؟", options: ["لا تتاح إلا بنقلها","شرط للفرضية","الممولون يطلبون","أدق بالسمع"], correct: 0 },
-  { q: "قراءة المجلات تؤدي لعلم جديد:", options: ["تنشر قبل الاختبار","نتائج نهائية","معلومات تقود لتجارب","تتجاوز الخطوات"], correct: 2 },
-  { q: "سجل الملاحظات وخطط الاستقصاء:", options: ["جدول البيانات","تقرير","المجلة العلمية","دفتر العلوم"], correct: 3 },
-  { q: "خطوات منظمة لاكتشاف أو اختبار:", options: ["الطرائق العلمية","الفرضية","العينة الضابطة","التجربة"], correct: 0 },
-  { q: "البحث بالاعتماد على الملاحظة:", options: ["التجريبي","الفرضية","الوصفي","النظرية"], correct: 2 },
-  { q: "الفرضية هي:", options: ["توقع قابل للاختبار","نتيجة نهائية","قاعدة طبيعية","عينة"], correct: 0 },
-  { q: "المتغير التابع هو:", options: ["ما يغيّره المجريء","ما يُقاس","ما يُضبط","ما لا علاقة له"], correct: 1 },
-  { q: "وظيفة العينة الضابطة:", options: ["أكبر كمية","تُستبعد","لقياس المستقل","تُعامل كالباقي بلا أثر المستقل"], correct: 3 },
-  { q: "الإجابة غالبًا بالملاحظات:", options: ["التجريبي","الوصفي","المضبوط","الطرائق"], correct: 1 },
-  { q: "متى يُستخدم البحث الوصفي؟", options: ["تحكم كامل","أدوات حديثة","يصعب التجريب","اختبار مرات كثيرة"], correct: 2 },
-  { q: "ما تريد اكتشافه:", options: ["هدف البحث","الفرضية","المتغير المستقل","التصميم"], correct: 0 },
-  { q: "أهم جزء في تصميم البحث:", options: ["احتياطات السلامة","طول التقرير","الصور","اسم المجريء"], correct: 0 },
-  { q: "توقع النتائج قبل الاستقصاء:", options: ["العينة العشوائية","التحيز","الفرضية","التابع"], correct: 2 }
+// [السؤال، الإجابة الصحيحة، خطأ، خطأ، خطأ]
+const Q=[
+["ما المصطلح الذي يُعرَّف بأنه: أداة لفهم العالم من حولنا؟", "العلم", "التقنية الحديثة", "الاستقصاء العلمي", "البحث الوصفي"],
+["الحاسوب في أثناء البحث العلمي يُعدّ مثالاً على:", "التقنية", "النظرية", "القانون العلمي", "العينة الضابطة"],
+["ما المصطلح الذي يُعرَّف بأنه: تطبيق العلم لصناعة منتجات أو أدوات يستخدمها الناس؟", "التقنية", "البحث التجريبي", "الاستقصاء العلمي", "المعرفة العلمية"],
+["ما المصطلح الذي يُعرَّف بأنه: إيجاد أوجه التشابه وأوجه الاختلاف؟", "المقارنة", "الملاحظة العلمية", "التصنيف العلمي", "القياس الرقمي"],
+["المتغير التابع في التجربة هو:", "العامل الذي يُقاس", "العامل الذي يغيّره المجريء", "العامل الذي يُضبط ويثبت", "العامل الذي لا علاقة له بالاستقصاء"],
+["ما أهم جزء في تصميم أي بحث علمي؟", "احتياطات السلامة", "طول التقرير النهائي", "عدد الصور والرسوم", "اسم المجريء وشهرته"],
+["أي أداة تُستخدم لقياس حجم السائل؟", "المخبار المدرّج", "الميزان ذو الكفتين", "مقياس الحرارة الزئبقي", "المسطرة المترية الخشبية"],
+["ما المصطلح الذي يُعرَّف بأنه: توقع أو عبارة قابلة للاختبار؟", "الفرضية", "القانون العلمي", "الاستنتاج النهائي", "النظرية العلمية"],
+["أجهزة تحديد المواقع في السيارة تعتمد في عملها على:", "الأقمار الاصطناعية", "المجاهر الإلكترونية", "أجهزة قياس الحرارة", "الموازين ذات النوابض"],
+["صنّف الفيلسوف الإغريقي أرسطو المخلوقات الحية إلى:", "نباتات وحيوانات", "فقاريات ولافقاريات", "بكتيريا وفيروسات", "ثدييات وطيور"],
+["كيف نقرر فائدة المعلومات الجديدة أو ضررها للبشرية؟", "بعرضها على شريعتنا السمحاء", "بقياس سرعة انتشارها بين الناس في العالم", "بمقارنتها بنتائج التجارب القديمة", "بعدد الذين يستخدمونها من الباحثين"],
+["ما المصطلح الذي يُعرَّف بأنه: الانتشار العالمي الواسع للمعلومات؟", "العولمة", "التقنية الحديثة", "شبكة الإنترنت", "نقل التقنية"],
+["أي الموجات الزلزالية هي الأسرع داخل الصخر؟", "الموجات الأولية", "الموجات الثانوية", "الموجات السطحية", "موجات التسونامي"],
+["ما المصطلح الذي يُعرَّف بأنه: القوة الواقعة على وحدة المساحة من الصخر، وهي التي تحدد نوع الصدع الناتج؟", "الإجهاد", "الارتداد المرن", "قوى الشد والضغط", "الموجات السطحية المدمرة"],
+["ما المصطلح الذي يُعرَّف بأنه: الجهاز الذي يسجل الموجات الزلزالية من محطات الرصد في العالم؟", "السيزموجراف", "مقياس رختر الزلزالي", "مقياس ميركالي للشدة", "شبكة محطات الرصد"],
+["بحسب مقياس ريختر، كل درجة واحدة تعني زيادة في سعة الموجة بمقدار:", "عشرة أمثال", "مثلين", "ثلاثة أمثال", "مئة مثل"],
+["أي أنواع البراكين أكبر حجماً وأقل جوانبه انحداراً؟", "البركان الدرعي", "البركان المخروطي", "البركان المركب", "حفرة الانهدام"],
+["ما المصطلح الذي يُعرَّف بأنه: مركب من السليكون والأكسجين يزيد لزوجة اللابة فتقاوم التدفق؟", "السليكا", "اللابة البازلتية", "الصهارة الغازية", "المقذوفات الصلبة"],
+["ما المصطلح الذي يُعرَّف بأنه: بركان واسع الامتداد قليل الانحدار يتكوّن من طبقات لابة بازلتية أفقية؟", "البركان الدرعي", "البركان المخروطي", "البركان المركب الحاد", "الهضاب البازلتية"],
+["من أمثلة البراكين الدرعية في المملكة العربية السعودية:", "جبل مار في حرة رهط", "حرة الشام في الأردن", "حزام النار في المحيط الهادئ", "جبل إيفرست"],
+["الغلاف الصخري يتكوّن من:", "القشرة الأرضية وأعلى الستار", "الستار السفلي واللب الخارجي", "اللب الداخلي والخارجي", "الغلاف المائع وحده"],
+["ما المصطلح الذي يُعرَّف بأنه: طبقة لدنة من الستار تطفو فوقها الصفائح الصلبة وتتحرك؟", "الغلاف المائع", "الغلاف الصخري الصلب", "حفرة الانهدام البحرية", "حدود الصفائح المتباعدة"],
+["الصخور الأكثر وفرة في القشرة المحيطية هي:", "البازلت", "الجرانيت", "الحجر الجيري", "الرخام"],
+["جزر هاواي تُنسب في تكوّنها إلى:", "البقعة الساخنة", "حزام النار الهادئ", "قوس الجزر البركاني", "حفرة انهدام عميقة"],
+["النقل السلبي هو نقل المواد عبر الغشاء البلازمي:", "دون الحاجة إلى الطاقة", "باستهلاك طاقة الخلية", "ببروتينات ناقلة تستهلك الطاقة", "بعد تفكك الغشاء البلازمي"],
+["ما المصطلح الذي يُعرَّف بأنه: انتقال الجزيئات من الموضع المرتفع التركيز إلى الموضع المنخفض التركيز؟", "الانتشار", "الخاصية الأسموزية", "الانتشار المدعوم", "النقل النشط"],
+["ما المصطلح الذي يُعرَّف بأنه: الحالة التي يتساوى فيها العدد النسبي للجزيئات في المنطقتين؟", "الاتزان", "الانتشار", "الخاصية الأسموزية", "النفاذية الاختيارية"],
+["البروتينات الموجودة في الغشاء البلازمي التي تعين المواد الكبيرة على العبور تسمى:", "البروتينات الناقلة", "الدهون الناقلة للغذاء", "الكروماتيدات الشقيقة", "الصفائح الخلوية الدقيقة"],
+["ما المصطلح الذي يُعرَّف بأنه: خروج محتويات الفجوة باندماجها مع الغشاء البلازمي؟", "الإخراج الخلوي", "الانتشار المدعوم", "الخاصية الأسموزية", "النفاذية الاختيارية"],
+["التخمر عملية تحصل بها الخلية على بعض الطاقة من جزيئات السكر:", "دون وجود الأكسجين", "بوجود الأكسجين فقط", "داخل النواة فقط", "باستهلاك الطاقة الضوئية"],
+["لماذا يستمر الانقسام الخلوي حتى بعد توقف النمو؟", "لأنه يعوّض الخلايا التالفة", "لأنه يزيد عدد الخلايا إلى ما لا نهاية", "لأنه يمنع حدوث الطفرات", "لأنه يوقف دورة الخلية عند الطور البيني"],
+["تسمى كل سلسلة من السلسلتين المتماثلتين في الكروموسوم المتضاعف:", "كروماتيداً", "سنتروميراً", "مريكزاً", "نويةً"],
+["في أي طور تصطف أزواج الكروماتيدات في وسط الخلية وتتصل بالخيوط المغزلية؟", "الطور الاستوائي", "الطور التمهيدي", "الطور الانفصالي", "الطور النهائي"],
+["ما الذي يحدث في الطور الانفصالي؟", "ينقسم السنترومير وتنكمش الخيوط المغزلية فتنفصل الكروماتيدات", "تتلاشى النوية ويبدأ تكون الغشاء النووي حول الكروموسومات الجديدة", "تصطف الكروماتيدات في وسط الخلية وترتبط بالخيوط المغزلية كلها معاً", "تتكسر الصفائح الخلوية في الخلية النباتية وتتكون خيوط مغزلية جديدة"],
+["التبرعم في الهيدرا نوع من:", "التكاثر اللاجنسي", "التكاثر الجنسي فقط", "الانقسام المنصف فقط", "الإخصاب الخارجي فقط"],
+["عدد الكروموسومات في الخلايا الجنسية مقارنة بالخلايا الجسمية:", "نصف عددها", "ضعف عددها", "مساوٍ لعددها", "ثلاثة أمثالها"],
+["المادة الوراثية في الخلية هي مركب كيميائي يسمى:", "الحمض النووي المنقوص الأكسجين", "الحمض النووي الرايبوزي في النواة", "البروتين الناقل في الغشاء البلازمي", "الإنزيم المحلل داخل السيتوبلازم"],
+["ما المصطلح الذي يُعرَّف بأنه: جزيئات تشكّل درجات السلم في جزيء الحمض النووي؟", "القواعد النيتروجينية", "أحماض أمينية مرتبة في سلسلة بروتين", "مجموعات الفوسفات المتصلة بالسكر", "سلاسل الرنا الناقل والرنا الرسول"],
+["كيف ترتبط القواعد النيتروجينية في أزواج؟", "الأدنين مع الثايمين، والجوانين مع السايتوسين", "الأدنين مع الجوانين، والثايمين مع السايتوسين", "الأدنين مع السايتوسين، والجوانين مع الثايمين", "كل قاعدة ترتبط بأي قاعدة أخرى بلا نظام"],
+["ما القاعدة النيتروجينية التي تحل محل الثايمين في الرنا؟", "اليوراسيل", "الأدنين", "الجوانين", "السايتوسين"],
+["أنواع الرنا في الخلية ثلاثة هي:", "الرسول والناقل والرايبوسومي", "السائد والمتنحي والمتقابل", "الأدنين والجوانين والثايمين", "التمهيدي والاستوائي والنهائي"],
+["ما المصطلح الذي يُعرَّف بأنه: الأجزاء الأساسية التي يتكون منها جزيء الحمض النووي؟", "سكر وفوسفات وقواعد نيتروجينية", "سكر رايبوزي وأحماض أمينية وسلسلة بروتين", "فوسفات وقواعد نيتروجينية ورنا رسول", "سكر خماسي ومجموعة فوسفات ورايبوسوم"],
+["تسمى أزواج الجينات المسؤولة عن صفة محددة:", "الجينات المتقابلة", "الجينات المصنعة فقط", "الكروماتيدات الشقيقة", "الرايبوسومات الحرة"],
+["علم الوراثة هو:", "دراسة كيفية انتقال الصفات الوراثية وتفاعلها فيما بينها", "دراسة تركيب الذرة وعدد بروتوناتها ونيوتروناتها في نواة الذرة", "دراسة تفاعلات الإنزيمات وسرعتها داخل خلايا المخلوقات الحية", "دراسة تصنيف العناصر وترتيبها في الجدول الدوري حسب أعدادها"],
+["العامل السائد هو:", "عامل يظهر صفته ويسود أو يخفي صفة العامل الآخر", "عامل لا تظهر صفته أبداً في الأجيال التالية مهما كانت", "عامل يختفي عند الإخصاب ولا ينتقل إلى الأبناء أبداً", "عامل يظهر في الخلايا الجنسية فقط دون الخلايا الجسمية"],
+["مربع بانيت أداة تستعمل لـ:", "توقع نتائج التلقيح اعتماداً على تجارب مندل", "قياس عدد الخلايا الناتجة عن الانقسام المتساوي", "معرفة عدد العناصر في الدورة الواحدة", "تحديد عمر النصف للنظير المشع"],
+["إذا كان للمخلوق الحي جينان متقابلان مختلفان للصفة الوراثية فنقول إن لديه:", "جينات غير متماثلة", "جينات متماثلة", "عوامل سائدة فقط", "طفرة في الكروموسوم"],
+["على الرغم من عدم معرفة مندل بالحمض النووي ولا بالجينات ولا بالكروموسومات، فإنه:", "نجح في تفسير كيفية انتقال الصفات من الآباء إلى الأبناء", "فشل في تفسير انتقال الصفات من الآباء إلى الأبناء حتى وفاته", "اعتمد على المجهر في رؤية الجينات والكروموسومات داخل النواة", "اكتشف تركيب الكروموسومات وعددها في الخلية قبل أن يضع قوانينه"],
+["أطلق الفلاسفة القدماء على الجسيمات غير القابلة للتقسيم اسم:", "الذرات", "الإلكترونات", "النظائر", "الجزيئات"],
+["استنتج طومسون أن الجسيمات في الشعاع سالبة الشحنة لأنها:", "انجذبت نحو المصعد الموجب", "انجذبت نحو الكاثود السالب", "لم تتأثر بالمجال المغناطيسي", "ظهرت بلون أخضر في الأنبوب"],
+["تحتوي نواة الذرة في النموذج النووي على:", "البروتونات الموجبة", "الإلكترونات السالبة وحدها", "جسيمات ألفا وبيتا", "سحابة إلكترونية سالبة"],
+["تختلف نظائر العنصر نفسه في:", "أعداد النيوترونات في نواها", "أعداد البروتونات في نواها فقط", "عدد الإلكترونات السالبة حولها", "نوع العنصر نفسه ورمزه الكيميائي"],
+["جسيم ألفا يتكوّن من:", "بروتونين ونيوترونين", "إلكترون واحد فقط", "بروتون واحد وإلكترون واحد", "ثلاثة بروتونات"],
+["ماذا نسمي تغيّر عنصر إلى عنصر آخر خلال عملية التحلل الإشعاعي؟", "التحول", "التحلل الإشعاعي نفسه", "التأريخ الكربوني", "الاندماج النووي"],
+["ترك مندليف في جدوله ثلاثة فراغات مخصصة لـ:", "عناصر لم تكن معروفة بعد", "عناصر مشعة مصنعة", "عناصر لا وجود لها أصلاً", "عناصر الغازات النبيلة فقط"],
+["أشباه الفلزات عناصر:", "تشترك في بعض صفاتها مع الفلزات", "لا تشترك في أي صفة مع الفلزات", "تشترك في صفاتها مع الغازات النبيلة فقط", "أقل العناصر استخداماً في الصناعة"],
+["كيف يتغير نشاط الفلزات القلوية عند الانتقال من أعلى إلى أسفل المجموعة؟", "يزداد نشاطها", "يقل نشاطها", "يبقى نشاطها ثابتاً", "تتحول إلى لافلزات"],
+["أي العبارات صحيحة عن الهيليوم؟", "أقل كثافة من الهواء ولا يشتعل", "أثقل من الهواء ويشتعل بسهولة", "متساوٍ مع الهواء في الكثافة", "أكثر كثافة من الهواء ولا يشتعل"],
+["أي العناصر الانتقالية سائل عند درجة حرارة الغرفة؟", "الزئبق", "الذهب", "الحديد", "النيكل"],
+["الأكتنيدات عناصر:", "مشعة أنويتها غير مستقرة", "خاملة لا تتفاعل", "لافلزية صلبة هشة", "غازية في درجة حرارة الغرفة"]
 ];
-
-// الجزء الثاني: الأسئلة من 31 إلى 60
-questions.push(
-  { q: "لماذا توقع النتائج تحيز؟", options: ["يمنع التكرار","يلغي الضابطة","يقرأ وفق التوقع","يغيّر التابع"], correct: 2 },
-  { q: "تفادي التحيز:", options: ["تكرار نفس المجموعة","مجموعات مؤيدة","قياسات رقمية وعينة عشوائية","ملاحظات وصفية"], correct: 2 },
-  { q: "شيء يمثل ما يصعب ملاحظته:", options: ["النموذج","المتغير المستقل","الفرضية","الضابطة"], correct: 0 },
-  { q: "ماذا توفر النماذج؟", options: ["دقة مطلقة","الاستغناء عن الملاحظة","تحكم كامل","الوقت والمال"], correct: 3 },
-  { q: "نظام قياس عالمي:", options: ["قياسات دفتر","جداول","أدوات مختبر","النظام العالمي للوحدات"], correct: 3 },
-  { q: "أداة قياس حجم السائل:", options: ["المخبار المدرّج","الميزان","مقياس الحرارة","المسطرة"], correct: 0 },
-  { q: "الصف الأول في جدول البيانات:", options: ["نتائج المحاولة","عناوين الأعمدة","أسماء المواد","رقم المحاولة"], correct: 1 },
-  { q: "متى يُفضّل إنشاء الجداول؟", options: ["بعد التحليل","خلال التجربة","قبل التجربة","بعد ثلاث مرات"], correct: 2 },
-  { q: "هل الاستقصاء ناجح إن جرى كما توقعت؟", options: ["لا؛ الناجح لا يسير كما هو متوقع","نعم","المخالفة تعني خطأ","يفشل دائمًا"], correct: 0 },
-  { q: "توقع أو عبارة قابلة للاختبار:", options: ["القانون","الاستنتاج","الفرضية","النظرية"], correct: 2 },
-  { q: "المتغير المستقل:", options: ["ما يُقاس","ما يغيّره المجريء","ما يُثبَّت","العينة"], correct: 1 },
-  { q: "العامل الذي يُقاس:", options: ["المستقل","الثابت","الضابطة","التابع"], correct: 3 },
-  { q: "لماذا تثبيت العوامل الأخرى؟", options: ["تمنع التكرار","قد تؤثر في النتائج","تحدد التابع","تقلل الملاحظات"], correct: 1 },
-  { q: "عينة تُعامل كالباقي ولا تتعرض للمتغير:", options: ["المستقل","العشوائية","التجريبية","الضابطة"], correct: 3 },
-  { q: "لماذا تُعاد التجربة؟", options: ["الأولى لا تُحسب","تحتاج عينة جديدة","النتائج لا تكون متماثلة دائمًا","تلغي الملاحظة"], correct: 2 },
-  { q: "العلاقة بين المحاولات والدقة:", options: ["زادت المحاولات بالخطوات نفسها زادت الدقة","تتغير الخطوات","القلّة أدق","لا علاقة"], correct: 0 },
-  { q: "الاكتشافات العلمية تؤدي إلى:", options: ["إلغاء الأدوات","توقف البحث","منتجات تغيّر نمط الحياة","نتائج لا تصل للناس"], correct: 2 },
-  { q: "التقنية الحديثة ساعدت في الانتشار بـ:", options: ["شبكات الاتصال والإنترنت","منع النشر","إلغاء الملاحظة","التصويت الإلكتروني"], correct: 0 },
-  { q: "أجهزة تحديد المواقع تعتمد على:", options: ["المجاهر","الأقمار الاصطناعية","مقاييس الحرارة","الموازين"], correct: 1 },
-  { q: "جرعات ثابتة دون حقن متكرر:", options: ["جرعة كبيرة شهرياً","خلط بالطعام","جرعات كل ساعة","قرص على الجلد"], correct: 3 },
-  { q: "من تطبيقات هندسة الجينات على البكتيريا:", options: ["مضاد الكوليرا","لقاح الجدري","الأنسولين","مسكنات"], correct: 2 },
-  { q: "صنّف أرسطو المخلوقات إلى:", options: ["نباتات وحيوانات","فقاريات ولافقاريات","بكتيريا وفيروسات","ثدييات وطيور"], correct: 0 },
-  { q: "لماذا غيّر المجهر النظرة؟", options: ["سهّل التصنيف بلا ملاحظة","أثبت نظام أرسطو","ألغى الأدوات","مكّن من رؤية تفاصيل أدق"], correct: 3 },
-  { q: "لماذا تغيّر التصنيف بعد المجهر؟", options: ["القديم لم يُكتب","الأدوات كشفت تفاصيل وغيّرت النظرة","أُلغي التصنيف","المخلوقات متشابهة"], correct: 1 },
-  { q: "متى يُستبدل نظام التصنيف؟", options: ["بقرار بلا دليل","عندما يتوقف عن إجابة التساؤلات","كثرة الأنواع","أدوات أرخص"], correct: 1 },
-  { q: "هل اقتصرت الاكتشافات على جنس أو ثقافة؟", options: ["لا؛ لم تقتصر","نعم؛ العصور الحديثة","نعم؛ ثقافة واحدة","نعم؛ جنس واحد"], correct: 0 },
-  { q: "لماذا يوفر العلم معلومات مهمة؟", options: ["ليقرر نيابة عن الناس","لحفظها فقط","ليثبت سبق المعرفة","ليحتاجها الناس في قراراتهم"], correct: 3 },
-  { q: "كيف نقرر نفع المعلومة؟", options: ["سرعة انتشارها","مقارنتها بالتجارب القديمة","عرضها على شريعتنا السمحاء","عدد مستخدميها"], correct: 2 },
-  { q: "هل يقرر العلم وحده نفع المعلومة؟", options: ["نعم بلا مرجع","نعم كلها نافعة","لا؛ يوفر المعلومات ويُعرض القرار على شريعتنا","لا؛ لا يوفر معلومات"], correct: 2 },
-  { q: "لماذا يجب التحقق من دقة المعلومات من الإنترنت؟", options: ["سرعة نشرها لا تضمن صحتها","ينشر ببطء","مجانية دائمًا","غير مترجمة"], correct: 0 }
-);
-
-const GROUPS = [
-  { name: "الحمراء", color: "red", score: 0, answered: 0 },
-  { name: "الخضراء", color: "green", score: 0, answered: 0 },
-  { name: "الصفراء", color: "yellow", score: 0, answered: 0 },
-  { name: "الزرقاء", color: "blue", score: 0, answered: 0 }
-];
-const TIME = 30;
-const COLORS = { red:"#ef4444", green:"#22c55e", yellow:"#eab308", blue:"#3b82f6" };
-
-let cCount=0, wCount=0;
-const answers={};
-let timer=null, tLeft=TIME, resultShown=false, curGroup=0;
-
-const grid=document.getElementById('grid');
-const gBottom=document.getElementById('groupsBottom');
-const turnText=document.getElementById('turnText');
-const turnDot=document.getElementById('turnDot');
-const mOverlay=document.getElementById('modalOverlay');
-const rOverlay=document.getElementById('resultOverlay');
-
-function remaining(){ return questions.map((_,i)=>i).filter(i=>answers[i]===undefined); }
-
-function renderGrid(){
-  grid.innerHTML='';
-  questions.forEach((_,i)=>{
-    const e=document.createElement('div');
-    e.className='env'; e.dataset.i=i;
-    if(answers[i]===true) e.classList.add('ok','locked');
-    if(answers[i]===false) e.classList.add('no','locked');
-    e.innerHTML=`<div class="num">${i+1}</div>`;
-    e.onclick=()=>openModal(i);
-    grid.appendChild(e);
-  });
-  updateScore();
-  document.getElementById('totalPill').textContent=questions.length+' سؤال';
+const T=[['الحمراء','#ef4444'],['الخضراء','#22c55e'],['الصفراء','#eab308'],['الزرقاء','#3b82f6']];
+const $=id=>document.getElementById(id);
+let order,done,teams,turn,cur,clock,end;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){
+  clearInterval(clock);
+  order=shuffle(Q.map((_,i)=>i));done=Array(Q.length).fill('');
+  teams=T.map(([name,color])=>({name,color,score:0,count:0}));turn=0;cur=null;
+  $('qm').classList.remove('show');$('wm').classList.remove('show');
+  draw();
 }
-
-function renderGroups(){
-  gBottom.innerHTML='';
-  GROUPS.forEach((g,i)=>{
-    const c=document.createElement('div');
-    c.className=`gcard ${g.color}`;
-    if(i===curGroup && remaining().length>0) c.classList.add('active');
-    c.innerHTML=`<div class="gn">المجموعة ${g.name}</div><div class="gs">${g.score}<span> نقطة</span></div><div class="gd">أجابت ${g.answered} سؤال</div>`;
-    gBottom.appendChild(c);
-  });
+function draw(){
+  $('grid').innerHTML='';
+  done.forEach((s,i)=>{const b=document.createElement('button');b.className='env '+s;b.textContent=i+1;b.disabled=!!s;b.onclick=()=>openQ(i);$('grid').appendChild(b)});
+  $('teams').innerHTML=teams.map((t,i)=>`<div class="team ${i==turn?'on':''}" style="--c:${t.color}">المجموعة ${t.name}<b>${t.score}</b>نقطة<small>الإجابات: ${t.count}</small><small>${i==turn?'⬅ الدور الآن':''}</small></div>`).join('');
+  $('turn').innerHTML=`الدور الآن: <b style="color:${teams[turn].color}">المجموعة ${teams[turn].name}</b>`;
+  $('left').textContent='المتبقي: '+done.filter(s=>!s).length;
+  $('okc').textContent=done.filter(s=>s=='right').length;
+  $('noc').textContent=done.filter(s=>s=='wrong').length;
 }
-
-function renderTurn(){
-  const rem=remaining().length;
-  if(rem===0){ turnText.textContent="انتهت جميع الأسئلة"; turnDot.style.background="#64748b"; return; }
-  const g=GROUPS[curGroup];
-  turnText.textContent=`الدور الآن على: المجموعة ${g.name} — اختر أي ظرف مفتوح (${rem} متبقي)`;
-  turnDot.style.background=COLORS[g.color];
-  turnDot.style.boxShadow=`0 0 12px ${COLORS[g.color]}`;
+function openQ(i){
+  if(done[i]||cur!==null)return;
+  const [q,...a]=Q[order[i]];cur=i;
+  $('qhead').innerHTML=`الظرف ${i+1} — <span style="color:${teams[turn].color}">المجموعة ${teams[turn].name}</span>`;
+  $('qtext').textContent=q;$('msg').textContent='';$('next').hidden=true;$('opts').innerHTML='';
+  shuffle(a.map((text,k)=>({text,ok:k==0}))).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.text;b.dataset.ok=o.ok?1:'';b.onclick=()=>answer(b);$('opts').appendChild(b)});
+  $('qm').classList.add('show');
+  end=Date.now()+30000;tick();clock=setInterval(tick,200);
 }
-
-function openModal(idx){
-  if(answers[idx]!==undefined) return;
-  const item=questions[idx];
-  document.getElementById('modalTitle').textContent=`الظرف ${idx+1} — المجموعة ${GROUPS[curGroup].name}`;
-  document.getElementById('modalQuestion').textContent=item.q;
-  const opts=document.getElementById('modalOptions');
-  opts.innerHTML='';
-  const fb=document.getElementById('modalFeedback');
-  fb.className='fb'; fb.textContent='';
-  item.options.forEach((o,i)=>{
-    const b=document.createElement('div');
-    b.className='opt'; b.textContent=o;
-    b.onclick=()=>answer(idx,i,opts,fb);
-    opts.appendChild(b);
-  });
-  startTimer(idx,opts,fb);
-  mOverlay.classList.add('show');
+function tick(){
+  const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+  $('timer').textContent=s;$('timer').classList.toggle('low',s<=10);
+  if(!s)answer(null);
 }
-
-function startTimer(idx,opts,fb){
-  stopTimer(); tLeft=TIME; updateTimer();
-  timer=setInterval(()=>{
-    tLeft-=0.1;
-    if(tLeft<=0){ tLeft=0; updateTimer(); timeUp(idx,opts,fb); }
-    else updateTimer();
-  },100);
+function answer(btn){
+  if(cur===null||done[cur])return;
+  clearInterval(clock);
+  const late=Date.now()>=end;if(late)btn=null;
+  const ok=!!(btn&&btn.dataset.ok);
+  [...$('opts').children].forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add('right')});
+  if(btn&&!ok)btn.classList.add('wrong');
+  done[cur]=ok?'right':'wrong';
+  teams[turn].count++;if(ok)teams[turn].score+=10;
+  $('msg').textContent=ok?'✅ إجابة صحيحة! +10 نقاط':btn?'❌ إجابة خاطئة':'⏰ انتهى الوقت';
+  $('msg').className=ok?'ok':'no';
+  turn=(turn+1)%4;$('next').hidden=false;draw();
 }
-
-function updateTimer(){
-  const f=document.getElementById('timerFill');
-  const t=document.getElementById('timerText');
-  f.style.width=(tLeft/TIME)*100+'%';
-  t.textContent=Math.ceil(tLeft);
-  t.className='ttext'+(tLeft<=5?' danger':tLeft<=15?' warn':'');
+$('next').onclick=()=>{$('qm').classList.remove('show');cur=null;if(done.every(Boolean))finish()};
+function finish(){
+  const r=[...teams].sort((a,b)=>b.score-a.score),w=r.filter(t=>t.score==r[0].score);
+  $('winner').textContent=w.length>1?'🤝 تعادل: '+w.map(t=>t.name).join(' و'):'🏆 الفائز: المجموعة '+w[0].name;
+  $('rank').innerHTML=r.map(t=>`<li style="color:${t.color}">المجموعة ${t.name} — ${t.score} نقطة</li>`).join('');
+  $('wm').classList.add('show');
 }
-
-function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
-
-function timeUp(idx,opts,fb){
-  stopTimer();
-  if(answers[idx]!==undefined) return;
-  const item=questions[idx];
-  opts.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
-  opts.querySelectorAll('.opt')[item.correct].classList.add('correct');
-  answers[idx]=false; wCount++; GROUPS[curGroup].answered++;
-  fb.className='fb show no';
-  fb.textContent='انتهى الوقت! الصحيح: '+item.options[item.correct];
-  updateScore(); updateEnv(idx); nextTurn();
-}
-
-function answer(idx,chosen,opts,fb){
-  if(answers[idx]!==undefined) return;
-  stopTimer();
-  const item=questions[idx];
-  const all=opts.querySelectorAll('.opt');
-  all.forEach(o=>o.classList.add('disabled'));
-  if(chosen===item.correct){
-    all[chosen].classList.add('correct');
-    answers[idx]=true; cCount++; GROUPS[curGroup].score++;
-    fb.className='fb show ok'; fb.textContent='إجابة صحيحة!';
-  } else {
-    all[chosen].classList.add('wrong');
-    all[item.correct].classList.add('correct');
-    answers[idx]=false; wCount++;
-    fb.className='fb show no';
-    fb.textContent='إجابة خاطئة! الصحيح: '+item.options[item.correct];
-  }
-  GROUPS[curGroup].answered++;
-  updateScore(); updateEnv(idx); nextTurn();
-}
-
-function updateEnv(idx){
-  const e=document.querySelector(`.env[data-i="${idx}"]`);
-  if(!e) return;
-  e.classList.remove('ok','no');
-  e.classList.add(answers[idx]?'ok':'no','locked');
-}
-
-function nextTurn(){
-  setTimeout(()=>{
-    closeModal();
-    if(remaining().length===0){
-      if(!resultShown){ resultShown=true; setTimeout(showResult,500); }
-      return;
-    }
-    curGroup=(curGroup+1)%GROUPS.length;
-    renderGroups(); renderTurn();
-  },1200);
-}
-
-function closeModal(){ stopTimer(); mOverlay.classList.remove('show'); }
-
-function updateScore(){
-  document.getElementById('correctCount').textContent=cCount;
-  document.getElementById('wrongCount').textContent=wCount;
-}
-
-function showResult(){
-  const sorted=[...GROUPS].map((g,i)=>({...g,idx:i})).sort((a,b)=>b.score-a.score);
-  const top=sorted[0].score;
-  const winners=sorted.filter(g=>g.score===top);
-  const wn=document.getElementById('winnerName');
-  if(winners.length===1){
-    wn.textContent=`الفائز: المجموعة ${winners[0].name}`;
-    wn.className=`wname ${winners[0].color}`;
-    document.getElementById('winnerDetail').textContent=`حصلت على ${winners[0].score} نقطة من أصل ${winners[0].answered} سؤال`;
-  } else {
-    wn.textContent=`تعادل: ${winners.map(w=>'المجموعة '+w.name).join(' و ')}`;
-    wn.className=`wname ${winners[0].color}`;
-    document.getElementById('winnerDetail').textContent=`كل مجموعة حصلت على ${top} نقطة`;
-  }
-  const rl=document.getElementById('rankingList');
-  rl.innerHTML='';
-  sorted.forEach((r,i)=>{
-    const row=document.createElement('div');
-    row.className=`row ${r.color}`;
-    row.innerHTML=`<span>${i+1}. المجموعة ${r.name}</span><span>${r.score} نقطة</span>`;
-    rl.appendChild(row);
-  });
-  rOverlay.classList.add('show');
-}
-
-function resetAll(){
-  stopTimer(); cCount=0; wCount=0; resultShown=false; curGroup=0;
-  Object.keys(answers).forEach(k=>delete answers[k]);
-  GROUPS.forEach(g=>{ g.score=0; g.answered=0; });
-  mOverlay.classList.remove('show'); rOverlay.classList.remove('show');
-  renderGrid(); renderGroups(); renderTurn();
-}
-
-renderGrid(); renderGroups(); renderTurn();
+$('reset').onclick=()=>{if(confirm('إعادة اللعبة من البداية؟'))start()};
+$('again').onclick=start;
+start();
 </script>
 </body>
 </html>
