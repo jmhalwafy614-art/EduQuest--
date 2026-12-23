@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EduQuest - أسئلة العلوم 3م ف1</title>
+<title>EduQuest - أسئلة العلوم</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#070b14;background-image:radial-gradient(circle at 50% 15%,#10203a 0%,#070b14 70%);min-height:100vh;color:#e2e8f0;padding:16px;direction:rtl}
@@ -117,4 +117,249 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#070b14;backgroun
     <div class="winner-name" id="winnerName"></div>
     <div class="detail" id="winnerDetail"></div>
     <div class="ranking" id="rankingList"></div>
-    <button class="play-again-btn" onclick="resetAll
+    <button class="play-again-btn" onclick="resetAll()">العب من جديد</button>
+  </div>
+</div>
+
+<script>
+// 60 سؤال مضمونة (الجزء 1: 1-30)
+const qs1 = [
+  { q: "لماذا لا تكفي الحواس وحدها؟", options: ["وصف بارد أو ثقيل بلا قيمة رقمية","الحواس أدق من الأدوات","تحويل الحس لرقم بلا أداة","الحواس تدرك كل الظواهر"], correct: 0 },
+  { q: "لماذا تستخدم أدوات مثل مقياس الحرارة؟", options: ["لإعطاء قيم رقمية دقيقة","لتسريع التجربة بلا قياس","لأن الحواس أدق","لتحديد التركيب الكيميائي"], correct: 0 },
+  { q: "أداة لفهم العالم من حولنا هي:", options: ["التقنية","الاستقصاء","العلم","البحث الوصفي"], correct: 2 },
+  { q: "مرض تسببه بكتيريا في الماء الملوث:", options: ["قولون","كوليرا","تسمم","عدوى معوية"], correct: 1 },
+  { q: "نتيجة الماء الملوث بالكوليرا:", options: ["إسهال شديد وجفاف","طفح جلدي","ارتفاع حرارة بسيط","ضعف نظر"], correct: 0 },
+  { q: "كيف نتأكد من ادعاء الصابون يقتل البكتيريا؟", options: ["مقارنة السعر","سؤال البائع","قراءة التعليمات والبيانات","تجربة واحدة"], correct: 2 },
+  { q: "النظرية العلمية هي:", options: ["توقع أولي","قاعدة نمط","نتيجة تجربة واحدة","تفسير مدعوم بالحقائق"], correct: 3 },
+  { q: "القانون العلمي هو:", options: ["تفسير البيانات","قاعدة تصف نمطاً","أداة قياس","مرحلة أولى"], correct: 1 },
+  { q: "قواعد تصف نمطًا في الطبيعة:", options: ["النظرية","القانون العلمي","الفرضية","الطرائق"], correct: 1 },
+  { q: "الحاسوب في البحث مثال على:", options: ["التقنية","النظرية","القانون","العينة الضابطة"], correct: 0 },
+  { q: "التعريف الصحيح للتقنية:", options: ["تفسير البيانات","قاعدة نمط","تطبيق العلم لمنتجات","جمع المعلومات"], correct: 2 },
+  { q: "تطبيق العلم لمنتجات يستخدمها الناس:", options: ["البحث التجريبي","الاستقصاء","المعرفة","التقنية"], correct: 3 },
+  { q: "من مهارات العلم في تتبع الأمراض:", options: ["التخمين","الحفظ","الملاحظة والقياس والمقارنة","البيع"], correct: 2 },
+  { q: "لإيجاد التشابه والاختلاف نستخدم:", options: ["الفرضية","المقارنة","التصنيف","إعادة التجربة"], correct: 1 },
+  { q: "لضمان بيانات مفيدة:", options: ["ملاحظات بلا قياس","أدوات أغلى","تجربة واحدة","قياسات صحيحة وملاحظات دقيقة"], correct: 3 },
+  { q: "لماذا القياسات بدقة؟", options: ["البيانات غير الدقيقة غير مفيدة","تلغي التكرار","خمس مرات إلزامية","تمنع استخدام الأدوات"], correct: 0 },
+  { q: "إيجاد التشابه والاختلاف:", options: ["الملاحظة","المقارنة","التصنيف","القياس"], correct: 1 },
+  { q: "لماذا ينقل العلماء نتائجهم؟", options: ["النتائج لا تتاح إلا بنقلها","شرط لقبول الفرضية","الممولون يطلبون","تصبح أدق بالسمع"], correct: 0 },
+  { q: "قراءة المجلات تؤدي إلى علم جديد لأن:", options: ["تنشر الفرضيات قبل الاختبار","نتائج نهائية","قد تجد معلومات تقود لتجارب","تتجاوز خطوات الاستقصاء"], correct: 2 },
+  { q: "سجل الملاحظات وخطط الاستقصاء:", options: ["جدول البيانات","تقرير","المجلة العلمية","دفتر العلوم"], correct: 3 },
+  { q: "خطوات منظمة لاكتشاف أو اختبار شيء:", options: ["الطرائق العلمية","الفرضية","العينة الضابطة","التجربة"], correct: 0 },
+  { q: "البحث بالاعتماد على الملاحظة حين يصعب التجريب:", options: ["التجريبي","الفرضية","الوصفي","النظرية"], correct: 2 },
+  { q: "الفرضية هي:", options: ["توقع قابل للاختبار","نتيجة نهائية","قاعدة طبيعية","عينة"], correct: 0 },
+  { q: "المتغير التابع هو:", options: ["ما يغيّره المجريء","ما يُقاس","ما يُضبط","ما لا علاقة له"], correct: 1 },
+  { q: "وظيفة العينة الضابطة:", options: ["أكبر كمية","تُستبعد","لقياس المستقل","تُعامل كالباقي بلا أثر المستقل"], correct: 3 },
+  { q: "الإجابة عن الأسئلة غالبًا بالملاحظات:", options: ["التجريبي","الوصفي","المضبوط","الطرائق"], correct: 1 },
+  { q: "متى يُستخدم البحث الوصفي؟", options: ["تحكم كامل","أدوات حديثة","يصعب التجريب","اختبار فرضية مرات كثيرة"], correct: 2 },
+  { q: "ما تريد اكتشافه أو السؤال:", options: ["هدف البحث","الفرضية","المتغير المستقل","التصميم"], correct: 0 },
+  { q: "أهم جزء في تصميم البحث:", options: ["احتياطات السلامة","طول التقرير","الصور","اسم المجريء"], correct: 0 },
+  { q: "توقع النتائج قبل الاستقصاء:", options: ["العينة العشوائية","التحيز","الفرضية","التابع"], correct: 2 }
+];
+
+// الجزء 2: 31-60
+const qs2 = [
+  { q: "لماذا توقع النتائج تحيز؟", options: ["يمنع التكرار","يلغي الضابطة","يقرأ البيانات وفق التوقع","يغيّر التابع"], correct: 2 },
+  { q: "تفادي التحيز:", options: ["تكرار نفس المجموعة","اختيار مجموعات مؤيدة","قياسات رقمية وعينة عشوائية","ملاحظات وصفية بلا قياس"], correct: 2 },
+  { q: "من طرائق تفادي التحيز:", options: ["توقع المجريء","قياسات رقمية وعينة عشوائية","اختيار المؤيد","مجموعة صغيرة بلا قياس"], correct: 1 },
+  { q: "شيء يمثل ما يحدث ببطء أو سرعة أو يصعب ملاحظته:", options: ["النموذج","المتغير المستقل","الفرضية","الضابطة"], correct: 0 },
+  { q: "ماذا توفر النماذج؟", options: ["دقة مطلقة","الاستغناء عن الملاحظة","تحكم كامل","الوقت والمال"], correct: 3 },
+  { q: "نظام قياس عالمي لتسهيل البحوث:", options: ["قياسات دفتر","جداول","أدوات مختبر","النظام العالمي للوحدات"], correct: 3 },
+  { q: "أداة قياس حجم السائل:", options: ["المخبار المدرّج","الميزان","مقياس الحرارة","المسطرة"], correct: 0 },
+  { q: "الصف الأول في جدول البيانات:", options: ["نتائج المحاولة الأولى","عناوين الأعمدة","أسماء المواد","رقم المحاولة"], correct: 1 },
+  { q: "متى يُفضّل إنشاء الجداول؟", options: ["بعد التحليل","خلال التجربة","قبل التجربة","بعد ثلاث مرات"], correct: 2 },
+  { q: "هل الاستقصاء ناجح إن جرى كما توقعت؟", options: ["لا؛ الناجح لا يسير كما هو متوقع","نعم","نعم؛ المخالفة تعني خطأ","لا؛ يفشل دائمًا"], correct: 0 },
+  { q: "توقع أو عبارة قابلة للاختبار:", options: ["القانون","الاستنتاج","الفرضية","النظرية"], correct: 2 },
+  { q: "المتغير المستقل:", options: ["ما يُقاس","ما يغيّره المجريء","ما يُثبَّت","العينة بلا أثر"], correct: 1 },
+  { q: "العامل الذي يُقاس:", options: ["المستقل","الثابت","الضابطة","التابع"], correct: 3 },
+  { q: "لماذا تثبيت العوامل الأخرى؟", options: ["تمنع التكرار","قد تؤثر في النتائج","تحدد التابع","تقلل الملاحظات"], correct: 1 },
+  { q: "عينة تُعامل كالباقي ولا تتعرض لأثر المستقل:", options: ["المستقل","العشوائية","التجريبية","الضابطة"], correct: 3 },
+  { q: "لماذا تُعاد التجربة؟", options: ["الأولى لا تُحسب","تحتاج عينة جديدة","النتائج لا تكون متماثلة دائمًا","تلغي الملاحظة"], correct: 2 },
+  { q: "العلاقة بين المحاولات والدقة:", options: ["كلما زادت بالخطوات نفسها زادت الدقة","تتغير الخطوات","القلّة أدق","لا علاقة"], correct: 0 },
+  { q: "الاكتشافات العلمية تؤدي إلى:", options: ["إلغاء الأدوات","توقف البحث","منتجات تغيّر نمط الحياة","نتائج لا تصل للناس"], correct: 2 },
+  { q: "التقنية الحديثة ساعدت في الانتشار بـ:", options: ["شبكات الاتصال والإنترنت","منع النشر","إلغاء الملاحظة","التصويت الإلكتروني"], correct: 0 },
+  { q: "أجهزة تحديد المواقع تعتمد على:", options: ["المجاهر","الأقمار الاصطناعية","مقاييس الحرارة","الموازين"], correct: 1 },
+  { q: "لإعطاء جرعات ثابتة دون حقن متكرر:", options: ["جرعة كبيرة شهرياً","خلط بالطعام","جرعات كل ساعة","قرص على الجلد"], correct: 3 },
+  { q: "من تطبيقات هندسة الجينات على البكتيريا:", options: ["مضاد الكوليرا","لقاح الجدري","الأنسولين","مسكنات"], correct: 2 },
+  { q: "صنّف أرسطو المخلوقات إلى:", options: ["نباتات وحيوانات","فقاريات ولافقاريات","بكتيريا وفيروسات","ثدييات وطيور"], correct: 0 },
+  { q: "لماذا غيّر المجهر النظرة؟", options: ["سهّل التصنيف بلا ملاحظة","أثبت نظام أرسطو","ألغى الأدوات","مكّن من رؤية تفاصيل أدق"], correct: 3 },
+  { q: "لماذا تغيّر التصنيف بعد المجهر؟", options: ["القديم لم يُكتب","الأدوات الجديدة كشفت تفاصيل وغيّرت النظرة","أُلغي التصنيف","المخلوقات متشابهة تمامًا"], correct: 1 },
+  { q: "متى يُستبدل نظام التصنيف؟", options: ["بقرار بلا دليل","عندما يتوقف عن إجابة التساؤلات","كثرة الأنواع في الكتب","أدوات أرخص"], correct: 1 },
+  { q: "هل اقتصرت الاكتشافات على جنس أو ثقافة؟", options: ["لا؛ لم تقتصر","نعم؛ العصور الحديثة","نعم؛ ثقافة واحدة","نعم؛ جنس واحد"], correct: 0 },
+  { q: "لماذا يوفر العلم معلومات مهمة؟", options: ["ليقرر نيابة عن الناس","لحفظها فقط","ليثبت سبق المعرفة","ليحتاجها الناس في قراراتهم وحلولهم"], correct: 3 },
+  { q: "كيف نقرر نفع المعلومة أو ضررها؟", options: ["سرعة انتشارها","مقارنتها بالتجارب القديمة","عرضها على شريعتنا السمحاء","عدد مستخدميها"], correct: 2 },
+  { q: "هل يقرر العلم وحده نفع المعلومة؟", options: ["نعم بلا مرجع","نعم كلها نافعة","لا؛ يوفر المعلومات ويُعرض القرار على شريعتنا","لا؛ لا يوفر معلومات"], correct: 2 }
+];
+
+const questions = qs1.concat(qs2);
+
+const GROUPS = [
+  { name: "الحمراء", color: "red", score: 0, answered: 0 },
+  { name: "الخضراء", color: "green", score: 0, answered: 0 },
+  { name: "الصفراء", color: "yellow", score: 0, answered: 0 },
+  { name: "الزرقاء", color: "blue", score: 0, answered: 0 }
+];
+const TIME_LIMIT = 30;
+const COLORS = { red: "#ef4444", green: "#22c55e", yellow: "#eab308", blue: "#3b82f6" };
+
+let correctCount = 0, wrongCount = 0;
+const answers = {};
+let timerInterval = null, timeLeft = TIME_LIMIT;
+let resultShown = false;
+let currentGroupIndex = 0;
+
+const grid = document.getElementById('grid');
+const groupsBottom = document.getElementById('groupsBottom');
+const turnText = document.getElementById('turnText');
+const turnDot = document.getElementById('turnDot');
+const modalOverlay = document.getElementById('modalOverlay');
+const resultOverlay = document.getElementById('resultOverlay');
+
+function getRemaining() {
+  return questions.map((_, i) => i).filter(i => answers[i] === undefined);
+}
+
+function renderGrid() {
+  grid.innerHTML = '';
+  questions.forEach((_, idx) => {
+    const env = document.createElement('div');
+    env.className = 'envelope';
+    env.dataset.index = idx;
+    if (answers[idx] === true) env.classList.add('done-correct', 'locked');
+    if (answers[idx] === false) env.classList.add('done-wrong', 'locked');
+    env.innerHTML = `<div class="num">${idx + 1}</div>`;
+    env.addEventListener('click', () => openModal(idx));
+    grid.appendChild(env);
+  });
+  updateScore();
+  document.getElementById('totalPill').textContent = questions.length + ' سؤال';
+}
+
+function renderGroupsBottom() {
+  groupsBottom.innerHTML = '';
+  GROUPS.forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = `group-card ${g.color}`;
+    if (i === currentGroupIndex && getRemaining().length > 0) card.classList.add('active');
+    card.innerHTML = `
+      <div class="g-name">المجموعة ${g.name}</div>
+      <div class="g-score">${g.score}<span> نقطة</span></div>
+      <div class="g-done">أجابت ${g.answered} سؤال</div>`;
+    groupsBottom.appendChild(card);
+  });
+}
+
+function renderTurnBanner() {
+  const remaining = getRemaining().length;
+  if (remaining === 0) {
+    turnText.textContent = "انتهت جميع الأسئلة";
+    turnDot.style.background = "#64748b";
+    turnDot.style.boxShadow = "none";
+    return;
+  }
+  const g = GROUPS[currentGroupIndex];
+  turnText.textContent = `الدور الآن على: المجموعة ${g.name} — اختر أي ظرف مفتوح (${remaining} متبقي)`;
+  turnDot.style.background = COLORS[g.color];
+  turnDot.style.boxShadow = `0 0 12px ${COLORS[g.color]}`;
+}
+
+function openModal(idx) {
+  if (answers[idx] !== undefined) return;
+  const item = questions[idx];
+  document.getElementById('modalTitle').textContent = `الظرف ${idx + 1} — المجموعة ${GROUPS[currentGroupIndex].name}`;
+  document.getElementById('modalQuestion').textContent = item.q;
+  const optsDiv = document.getElementById('modalOptions');
+  optsDiv.innerHTML = '';
+  const fb = document.getElementById('modalFeedback');
+  fb.className = 'feedback'; fb.textContent = '';
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => answer(idx, i, optsDiv, fb));
+    optsDiv.appendChild(btn);
+  });
+  document.querySelector('.timer-wrap').style.display = 'flex';
+  startTimer(idx, optsDiv, fb);
+  modalOverlay.classList.add('show');
+}
+
+function startTimer(idx, optsDiv, fb) {
+  stopTimer();
+  timeLeft = TIME_LIMIT;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft -= 0.1;
+    if (timeLeft <= 0) { timeLeft = 0; updateTimerUI(); timeUp(idx, optsDiv, fb); }
+    else updateTimerUI();
+  }, 100);
+}
+
+function updateTimerUI() {
+  const fill = document.getElementById('timerFill');
+  const text = document.getElementById('timerText');
+  fill.style.width = (timeLeft / TIME_LIMIT) * 100 + '%';
+  text.textContent = Math.ceil(timeLeft);
+  text.classList.remove('warn', 'danger');
+  if (timeLeft <= 5) text.classList.add('danger');
+  else if (timeLeft <= 15) text.classList.add('warn');
+}
+
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+function timeUp(idx, optsDiv, fb) {
+  stopTimer();
+  if (answers[idx] !== undefined) return;
+  const item = questions[idx];
+  const all = optsDiv.querySelectorAll('.option');
+  all.forEach(o => o.classList.add('disabled'));
+  all[item.correct].classList.add('correct');
+  answers[idx] = false; wrongCount++; GROUPS[currentGroupIndex].answered++;
+  fb.classList.add('show', 'no');
+  fb.textContent = 'انتهى الوقت! الصحيح: ' + item.options[item.correct];
+  updateScore(); updateEnvelope(idx); nextTurn();
+}
+
+function answer(idx, chosen, optsDiv, fb) {
+  if (answers[idx] !== undefined) return;
+  stopTimer();
+  const item = questions[idx];
+  const all = optsDiv.querySelectorAll('.option');
+  all.forEach(o => o.classList.add('disabled'));
+  if (chosen === item.correct) {
+    all[chosen].classList.add('correct');
+    answers[idx] = true; correctCount++; GROUPS[currentGroupIndex].score++;
+    fb.classList.add('show', 'ok'); fb.textContent = 'إجابة صحيحة!';
+  } else {
+    all[chosen].classList.add('wrong'); all[item.correct].classList.add('correct');
+    answers[idx] = false; wrongCount++;
+    fb.classList.add('show', 'no'); fb.textContent = 'إجابة خاطئة! الصحيح: ' + item.options[item.correct];
+  }
+  GROUPS[currentGroupIndex].answered++;
+  updateScore(); updateEnvelope(idx); nextTurn();
+}
+
+function updateEnvelope(idx) {
+  const env = document.querySelector(`.envelope[data-index="${idx}"]`);
+  if (!env) return;
+  env.classList.remove('done-correct', 'done-wrong');
+  env.classList.add(answers[idx] ? 'done-correct' : 'done-wrong');
+  env.classList.add('locked');
+}
+
+function nextTurn() {
+  setTimeout(() => {
+    closeModal();
+    if (getRemaining().length === 0) {
+      if (!resultShown) { resultShown = true; setTimeout(showResult, 500); }
+      return;
+    }
+    currentGroupIndex = (currentGroupIndex + 1) % GROUPS.length;
+    renderGroupsBottom(); renderTurnBanner();
+  }, 1200);
+}
+
+function closeModal() { stopTimer(); modalOverlay.classList.remove('show'); }
+
+function updateScore() {
+  document.getElementById('correctCount').textContent = correctCount;
+  document.getElementById('wrongCount').textContent = wrongCount;
