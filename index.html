@@ -83,7 +83,7 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#070b14;backgroun
       <div class="stat-pill purple">المستكشف الأول</div>
       <div class="stat-pill blue">2.2k XP</div>
       <div class="stat-pill yellow">610 ريال</div>
-      <div class="stat-pill cyan" id="totalPill">... جاري التحميل</div>
+      <div class="stat-pill cyan" id="totalPill">60 سؤال</div>
     </div>
   </header>
   <section class="turn-panel">
@@ -121,8 +121,8 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#070b14;backgroun
   </div>
 </div>
 
+<script src="questions.js"></script>
 <script>
-let questions = [];
 const GROUPS = [
   { name: "الحمراء", color: "red", score: 0, answered: 0 },
   { name: "الخضراء", color: "green", score: 0, answered: 0 },
@@ -143,19 +143,6 @@ const turnText = document.getElementById('turnText');
 const turnDot = document.getElementById('turnDot');
 const modalOverlay = document.getElementById('modalOverlay');
 const resultOverlay = document.getElementById('resultOverlay');
-
-fetch('questions.json')
-  .then(r => r.json())
-  .then(data => {
-    questions = data;
-    renderGrid();
-    renderGroupsBottom();
-    renderTurnBanner();
-  })
-  .catch(err => {
-    turnText.textContent = "خطأ في تحميل الأسئلة: تأكد أن questions.json في نفس المجلد";
-    console.error(err);
-  });
 
 function getRemaining() { return questions.map((_, i) => i).filter(i => answers[i] === undefined); }
 
@@ -325,20 +312,4 @@ function showResult() {
   sorted.forEach((r, i) => {
     const row = document.createElement('div');
     row.className = `row ${r.color}`;
-    row.innerHTML = `<span>${i + 1}. المجموعة ${r.name}</span><span>${r.score} نقطة</span>`;
-    rankingEl.appendChild(row);
-  });
-  resultOverlay.classList.add('show');
-}
-
-function resetAll() {
-  stopTimer();
-  correctCount = 0; wrongCount = 0; resultShown = false; currentGroupIndex = 0;
-  Object.keys(answers).forEach(k => delete answers[k]);
-  GROUPS.forEach(g => { g.score = 0; g.answered = 0; });
-  modalOverlay.classList.remove('show'); resultOverlay.classList.remove('show');
-  renderGrid(); renderGroupsBottom(); renderTurnBanner();
-}
-</script>
-</body>
-</html>
+    row.innerHTML = `<span>${i + 1}.
